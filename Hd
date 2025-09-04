@@ -1,0 +1,89 @@
+-- 🌈 DenoScripts Egg Randomizer GUI (Rainbow Theme + ESP)
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+
+-- Main Menu Frame
+local mainFrame = Instance.new("Frame", screenGui)
+mainFrame.Size = UDim2.new(0, 220, 0, 320)
+mainFrame.Position = UDim2.new(0, 20, 0.2, 0)
+mainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 12)
+
+-- Title
+local title = Instance.new("TextLabel", mainFrame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "🌈 Deno Egg Randomizer"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+
+-- Close Button
+local closeBtn = Instance.new("TextButton", mainFrame)
+closeBtn.Size = UDim2.new(1, -20, 0, 35)
+closeBtn.Position = UDim2.new(0, 10, 1, -45)
+closeBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+closeBtn.Text = "Exit Menu"
+closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextScaled = true
+Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 8)
+
+closeBtn.MouseButton1Click:Connect(function()
+    mainFrame.Visible = false
+end)
+
+-- 🌈 Rainbow Effect
+local function rainbowColor()
+    return Color3.fromHSV(tick() % 5 / 5, 1, 1)
+end
+
+task.spawn(function()
+    while task.wait(0.1) do
+        -- Menu frame rainbow
+        mainFrame.BackgroundColor3 = rainbowColor()
+
+        -- Buttons rainbow
+        for _, child in pairs(mainFrame:GetChildren()) do
+            if child:IsA("TextButton") then
+                child.BackgroundColor3 = rainbowColor()
+            end
+        end
+
+        -- Exit button rainbow
+        closeBtn.BackgroundColor3 = rainbowColor()
+    end
+end)
+
+-- 🔘 Example Button
+local function addButton(name, callback, order)
+    local btn = Instance.new("TextButton", mainFrame)
+    btn.Size = UDim2.new(1, -20, 0, 35)
+    btn.Position = UDim2.new(0, 10, 0, (45 * order))
+    btn.BackgroundColor3 = Color3.fromRGB(235, 235, 235)
+    btn.Text = name
+    btn.TextColor3 = Color3.fromRGB(25, 25, 25)
+    btn.Font = Enum.Font.GothamMedium
+    btn.TextScaled = true
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 8)
+
+    btn.MouseButton1Click:Connect(callback)
+end
+
+-- ✅ Egg Randomizer Button (new GitHub link)
+addButton("Egg Randomizer", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/crazy-xx/symmetrical-engine/refs/heads/main/Vv"))()
+end, 1)
+
+-- ✅ ESP Toggle Button
+addButton("ESP Toggle", function()
+    -- Example ESP toggle logic
+    -- Your ESP script can go here
+end, 2)
